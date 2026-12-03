@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra | H&Q Soluciones</title>
+  <style>
+    :root {
+      --primary: #00a2ff;
+      --primary-hover: #008ae6;
+      --dark: #0f172a;
+      --bg-gray: #f8fafc;
+      --border: #e2e8f0;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--dark);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Header Navegación con Logo */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo-text {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Indicador de Pasos (Stepper) */
+    .stepper-container {
+      max-width: 900px;
+      margin: 25px auto 35px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .stepper-line {
+      position: absolute;
+      top: 50%;
+      left: 60px;
+      right: 60px;
+      height: 2px;
+      background: var(--border);
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+
+    .stepper-line-progress {
+      position: absolute;
+      top: 50%;
+      left: 60px;
+      height: 2px;
+      background: var(--primary);
+      z-index: 2;
+      transform: translateY(-50%);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      z-index: 3;
+      transition: all 0.3s;
+      border: 2px solid #fff;
+    }
+
+    .step-circle.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 162, 255, 0.2);
+    }
+
+    /* Layout Principal de 2 Columnas */
+    .checkout-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    /* Estilos Generales de Tarjetas y Formularios */
+    .card-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 162, 255, 0.15);
+    }
+
+    /* Método de Envío */
+    .shipping-method-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--bg-gray);
+      margin-top: 10px;
+    }
+
+    .shipping-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .badge-gratis {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Opciones de Métodos de Pago */
+    .payment-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .payment-option.selected {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .payment-option label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    /* Botón Principal */
+    .btn-primary-hq {
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(0, 162, 255, 0.25);
+    }
+
+    .btn-primary-hq:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Columna Derecha: Resumen de Pedido */
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      height: fit-content;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .item-img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-info h5 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .item-price {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 18px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 14px 20px;
+      }
+      .checkout-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo-text">
+      <span class="logo-title">H&Q</span>
+      <span class="logo-subtitle">SOLUCIONES</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="index.html#productos">Categorías</a>
+      <a href="contacto.html">Información</a>
+    </nav>
+  </header>
+
+  <!-- Indicador de Pasos -->
+  <div class="stepper-container">
+    <div class="stepper-line"></div>
+    <div id="stepperProgress" class="stepper-line-progress"></div>
+    <div id="stepCircle1" class="step-circle active">1</div>
+    <div id="stepCircle2" class="step-circle">2</div>
+    <div id="stepCircle3" class="step-circle">3</div>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <div class="checkout-container">
+
+    <!-- COLUMNA IZQUIERDA (PASOS) -->
+    <div class="checkout-left">
+
+      <!-- PASO 1: INFORMACIÓN DE CONTACTO Y ENVÍO -->
+      <div id="paso1View">
+        <div class="card-box">
+          <h3 class="section-title">Información de contacto</h3>
+          <div class="form-group">
+            <div class="form-row">
+              <input type="text" id="txtNombre" class="input-field" placeholder="Nombre *" value="Mari">
+              <input type="text" id="txtApellido" class="input-field" placeholder="Apellido *" value="Martines Castro">
+            </div>
+            <input type="email" id="txtEmail" class="input-field" placeholder="Correo electrónico *" value="epalominomeza12345@gmail.com">
+            
+            <div class="form-row">
+              <input type="text" class="input-field" value="🇵🇪 (+51)" readonly style="width: 100px; text-align: center; background: #f8fafc;">
+              <input type="tel" id="txtTelefono" class="input-field" placeholder="Teléfono *" value="965647905">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3 class="section-title">Método de envío</h3>
+          <button style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #f1f5f9; font-weight: 800; cursor: default; color: var(--dark);">
+            Recojo en tienda
+          </button>
+
+          <div class="shipping-method-card">
+            <div class="shipping-header">
+              <span style="color: var(--primary);">◉ H&Q SOLUCIONES STORE</span>
+              <span class="badge-gratis">GRATIS</span>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px;">
+              Jr. Lima 151-Tienda 201, Huancayo, Junín
+            </p>
+            <p style="font-size: 11.5px; color: var(--text-muted);">
+              (Entre Jr. Ancash y Amazonas, Costado de la pizzería "Donatello") - Tercer piso
+            </p>
+            <p style="font-size: 11px; font-weight: 800; margin-top: 8px; color: var(--primary);">
+              TIEMPO DE ENTREGA DE 24 HORAS A 48 HORAS
+            </p>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3 class="section-title">Información Adicional</h3>
+          <input type="text" id="txtDNI" class="input-field" placeholder="Documento de identidad (DNI / RUC) *" value="72160722">
+        </div>
+      </div>
+
+      <!-- PASO 2: MÉTODOS DE PAGO -->
+      <div id="paso2View" style="display: none;">
+        
+        <div class="card-box">
+          <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 12px;">Información de contacto y Método de envío</h4>
+          <hr style="border:0; border-top:1px solid #e2e8f0; margin-bottom: 12px;">
+          <p id="resumenContactoNombre" style="font-weight: 700; font-size: 13.5px;"></p>
+          <p id="resumenContactoEmail" style="font-size: 13px; color: var(--text-muted);"></p>
+          <p id="resumenContactoTel" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;"></p>
+          
+          <h5 style="font-size: 13px; font-weight: 800; color: var(--primary);">Método de envío</h5>
+          <p style="font-size: 13px; color: var(--text-muted);">Recojo en tienda</p>
+        </div>
+
+        <div class="card-box">
+          <h3 class="section-title">Método de Pago</h3>
+          <hr style="border:0; border-top:1px solid #e2e8f0; margin-bottom: 14px;">
+
+          <div class="payment-option selected" onclick="window.seleccionarPago('WhatsApp')">
+            <label>
+              <input type="radio" name="payMethod" value="WhatsApp" checked> Pedir por whatsapp
+            </label>
+            <span style="font-size: 20px;">💬</span>
+          </div>
+
+          <div class="payment-option" onclick="window.seleccionarPago('Yape')">
+            <label>
+              <input type="radio" name="payMethod" value="Yape"> Yape
+            </label>
+            <span style="font-weight: 900; color: #8b5cf6;">yape</span>
+          </div>
+
+          <div class="payment-option" onclick="window.seleccionarPago('BCP')">
+            <label>
+              <input type="radio" name="payMethod" value="BCP"> Transferencia bancaria - Banco BCP
+            </label>
+            <span style="font-weight: 900; color: #0284c7;">>BCP></span>
+          </div>
+
+          <div class="payment-option" onclick="window.seleccionarPago('Interbank')">
+            <label>
+              <input type="radio" name="payMethod" value="Interbank"> Transferencia bancaria - Banco Interbank
+            </label>
+            <span style="font-weight: 900; color: #059669;">Interbank</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PASO 3: CONFIRMACIÓN Y COMPROBANTE -->
+      <div id="paso3View" style="display: none;">
+        <div class="card-box" style="text-align: center;">
+          <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 6px;">¡Su orden fue recibida!</h2>
+          <p style="font-size: 14px; font-weight: 700; color: var(--text-muted); margin-bottom: 16px;">
+            Pedido <span id="lblCodigoPedido" style="color: var(--primary); font-weight: 800;">#HQ-0000000</span>
+          </p>
+
+          <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-align: left; font-size: 13px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
+            <p><strong>Método de pago:</strong> <span id="confirmMetodo" style="color: var(--primary); font-weight: 800;">Yape</span></p>
+            <p><strong>Nombre:</strong> H&Q SOLUCIONES E.I.R.L.</p>
+            <p><strong>Número:</strong> 916395044</p>
+            <p><strong>Documento:</strong> RUC 20611056142</p>
+            <p style="color: var(--text-muted); font-size: 12px; margin-top: 4px;">
+              <strong>Instrucciones:</strong> Adjuntar el comprobante para poder validar.
+            </p>
+            <div id="qrBox" style="text-align: center; margin-top: 10px;">
+              <img src="assets/qr_yape.png" alt="QR Yape" style="width: 150px; height: 150px; object-fit: contain; border-radius: 10px;" onerror="this.style.display='none'">
+            </div>
+          </div>
+
+<div id="dropZoneComprobante"
+     style="border: 2px dashed #00a2ff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #f0f9ff;
+            transition: all 0.2s;"
+     onclick="document.getElementById('fileComprobante').click()">
+
+    <div id="previewComprobanteBox">
+        <span style="font-size: 28px;">⬆️</span>
+
+        <p style="font-size: 13.5px;
+                  font-weight: 700;
+                  color: var(--primary);
+                  margin-top: 4px;">
+            Subir comprobante de pago
+        </p>
+
+        <small style="font-size: 11px;
+                      color: var(--text-muted);
+                      display: block;
+                      margin-top: 5px;">
+            Formatos: JPG, JPEG, PNG y WEBP
+        </small>
+
+        <small style="font-size: 11px;
+                      color: #64748b;">
+            Tamaño máximo: 5 MB
+        </small>
+    </div>
+
+    <input
+        type="file"
+        id="fileComprobante"
+        accept="image/jpeg,image/png,image/webp"
+        style="display: none;"
+    >
+</div>
+        </div>
+
+        <div class="card-box">
+          <p style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Si necesitas ayuda, contáctanos:</p>
+          <p style="font-size: 13px; font-weight: 700;">Correo: hqsoluciones@gmail.com</p>
+          <p style="font-size: 13px; font-weight: 700; margin-bottom: 12px;">Teléfono: +51 916 395 044</p>
+          
+          <button onclick="window.abrirWhatsAppSoporte()" style="width: 100%; padding: 12px; border: 1px solid #16a34a; background: #25d366; color: #fff; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 14px;">
+            Escribir a WhatsApp 💬
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLUMNA DERECHA (RESUMEN DE PEDIDO) -->
+    <div class="summary-card">
+      <div class="summary-header">
+        <span>Resumen de pedido</span>
+        <span id="lblQtyTotal" style="background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 50%; font-size: 13px;">0</span>
+      </div>
+
+      <div id="summaryItemsList"></div>
+
+      <div style="margin: 16px 0;">
+        <p style="font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 8px; cursor: pointer;" onclick="document.getElementById('couponBox').style.display='flex'">
+          ¿Tienes un código de cupón? ˅
+        </p>
+        <div id="couponBox" style="display: none; gap: 8px;">
+          <input type="text" placeholder="Código de cupón" class="input-field" style="padding: 8px 12px;">
+          <button style="padding: 8px 16px; border: 1px solid var(--primary); background: var(--primary); color: #fff; border-radius: 8px; font-weight: 700; cursor: pointer;">Aplicar</button>
+        </div>
+      </div>
+
+      <div class="summary-line">
+        <span>Subtotal:</span>
+        <span id="lblSubtotal">S/ 0.00</span>
+      </div>
+      <div class="summary-line">
+        <span>Envío:</span>
+        <span style="font-weight: 700; color: #16a34a;">Por confirmar</span>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="lblTotal" style="color: var(--primary);">S/ 0.00</span>
+      </div>
+
+      <button id="btnMainStepAction" class="btn-primary-hq" style="margin-top: 18px;" onclick="window.avanzarPaso()">
+        Ir a métodos de pago
+      </button>
+
+      <p style="font-size: 11px; text-align: center; color: var(--text-muted); margin-top: 12px;">
+        Al continuar con la compra acepto los <a href="#" style="color: var(--primary);">términos y condiciones</a>.
+      </p>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/pagarPage.js"></script>
+</body>
+</html>

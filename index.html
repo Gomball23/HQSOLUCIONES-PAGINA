@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="H&Q Soluciones - Tecnología, accesorios, computadoras, servicio técnico y soluciones informáticas.">
+
+  <title>H&Q Soluciones | Tecnología y Servicio Técnico</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+  <div id="splash" class="splash">
+
+    <div class="splash-logo">H<span>&</span>Q</div>
+
+    <div class="splash-name">SOLUCIONES</div>
+
+    <div class="splash-line"></div>
+
+    <p>Tecnología que impulsa tus ideas</p>
+
+  </div>
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; background: linear-gradient(110deg, #eaf7ff 0%, #e3f3ff 50%, #dff1ff 100%); border-bottom: 1px solid #c5e8ff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 16px rgba(0, 162, 255, 0.10);">
+
+  <!-- Logo H&Q Soluciones -->
+  <a href="index.html" style="text-decoration: none; display: flex; flex-direction: column; line-height: 1;">
+    <span style="font-weight: 900; font-size: 22px; color: #0f172a; letter-spacing: -0.5px;">H&Q</span>
+    <span style="font-size: 10px; font-weight: 800; color: #00a2ff; letter-spacing: 2px; margin-top: 2px;">SOLUCIONES</span>
+  </a>
+
+  <!-- Menú de Navegación -->
+  <nav style="display: flex; gap: 28px; align-items: center;">
+    <a href="index.html" style="text-decoration: none; color: #0f172a; font-weight: 600; font-size: 15px; transition: color 0.2s;" onmouseover="this.style.color='#00a2ff'" onmouseout="this.style.color='#0f172a'">Inicio</a>
+    <a href="index.html#productos" style="text-decoration: none; color: #0f172a; font-weight: 600; font-size: 15px; transition: color 0.2s;" onmouseover="this.style.color='#00a2ff'" onmouseout="this.style.color='#0f172a'">Productos</a>
+    <a href="index.html#servicios" style="text-decoration: none; color: #0f172a; font-weight: 600; font-size: 15px; transition: color 0.2s;" onmouseover="this.style.color='#00a2ff'" onmouseout="this.style.color='#0f172a'">Servicios</a>
+    <a href="index.html#contacto" style="text-decoration: none; color: #0f172a; font-weight: 600; font-size: 15px; transition: color 0.2s;" onmouseover="this.style.color='#00a2ff'" onmouseout="this.style.color='#0f172a'">Contacto</a>
+  </nav>
+
+  <!-- Botón de Carrito -->
+  <button id="cartBtn" onclick="window.abrirCarrito()" style="border: 1px solid #e2e8f0; background: #f8fafc; padding: 8px 18px; border-radius: 20px; font-weight: 700; color: #0f172a; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;" onmouseover="this.style.background='#e2e8f0'; this.style.borderColor='#cbd5e1';" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0';">
+    🛒 Carrito <span id="cartCount" style="background: #00a2ff; color: #ffffff; border-radius: 50%; padding: 2px 8px; font-size: 12px; font-weight: 800;">0</span>
+  </button>
+
+</header>
+
+
+
+  <main id="inicio">
+
+
+<section class="hero-carousel" id="inicio">
+
+  <div class="hero-carousel-track">
+
+    <!-- DIAPOSITIVA 1: PRESENTACIÓN -->
+    <article class="hero-slide active"
+      style="--hero-image: url('assets/hero-tecnologia.jpg')">
+
+      <div class="hero-slide-content">
+        <span class="eyebrow">SOLUCIONES TECNOLÓGICAS</span>
+        <h1>Tu tecnología.<br><span>Nuestra solución.</span></h1>
+        <p>Computadoras, accesorios, soporte técnico y soluciones informáticas pensadas para ti.</p>
+
+        <div class="hero-buttons">
+          <a href="#productos" class="btn primary">Ver productos →</a>
+          <a href="#servicios" class="btn secondary">Conocer servicios</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAPOSITIVA 2: PRODUCTOS -->
+    <article class="hero-slide"
+      style="--hero-image: url('assets/hero-productos.jpg')">
+
+      <div class="hero-slide-content">
+        <span class="eyebrow">TECNOLOGÍA PARA TI</span>
+        <h1>Equipa tu mundo.<br><span>Potencia tus ideas.</span></h1>
+        <p>Encuentra computadoras, periféricos y accesorios para estudiar, trabajar y jugar.</p>
+
+        <div class="hero-buttons">
+          <a href="#productos" class="btn primary">Explorar catálogo →</a>
+          <a href="#marcas" class="btn secondary">Ver nuestras marcas</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAPOSITIVA 3: SERVICIO TÉCNICO -->
+    <article class="hero-slide"
+      style="--hero-image: url('assets/hero-servicio.jpg')">
+
+      <div class="hero-slide-content">
+        <span class="eyebrow">SOPORTE ESPECIALIZADO</span>
+        <h1>Tu equipo en buenas manos.<br><span>Nosotros lo solucionamos.</span></h1>
+        <p>Diagnóstico, mantenimiento y reparación para que tu tecnología siga funcionando.</p>
+
+        <div class="hero-buttons">
+          <a href="#servicios" class="btn primary">Ver servicios →</a>
+          <a href="#contacto" class="btn secondary">Contáctanos</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- FLECHAS -->
+  <button type="button" class="hero-carousel-arrow prev"
+    aria-label="Diapositiva anterior">&#10094;</button>
+
+  <button type="button" class="hero-carousel-arrow next"
+    aria-label="Siguiente diapositiva">&#10095;</button>
+
+  <!-- INDICADORES -->
+  <div class="hero-carousel-dots">
+    <button type="button" class="active" aria-label="Diapositiva 1"></button>
+    <button type="button" aria-label="Diapositiva 2"></button>
+    <button type="button" aria-label="Diapositiva 3"></button>
+  </div>
+
+</section>
+
+
+
+
+    <section class="quick-features">
+
+      <div><span>⚡</span><div><strong>Atención rápida</strong><small>Respuesta y soporte oportuno</small></div></div>
+
+      <div><span>🛡️</span><div><strong>Servicio confiable</strong><small>Soluciones pensadas para durar</small></div></div>
+
+      <div><span>💻</span><div><strong>Soluciones tech</strong><small>Productos y soporte informático</small></div></div>
+
+      <div><span>📦</span><div><strong>Compra fácil</strong><small>Carrito y pedido en pocos pasos</small></div></div>
+
+    </section>
+
+
+
+    <!-- PEGAR en index.html, justo ANTES de <section class="section" id="productos"> -->
+
+
+
+<!-- =========================================================
+
+     COMPRA POR CATEGORÍA (menú que se abre al pasar el cursor)
+
+========================================================= -->
+
+<section class="catnav-section" id="categorias">
+
+  <h2 class="catnav-title">Compra por categoría</h2>
+
+
+
+  <div class="catnav" id="catNav">
+
+    <div class="catnav-row" id="catNavRow"></div>
+
+    <div class="catnav-panel" id="catNavPanel" hidden></div>
+
+  </div>
+
+</section>
+
+
+
+    <section class="section" id="productos">
+
+      <div class="section-heading">
+
+        <div><span class="eyebrow">CATÁLOGO</span><h2>Productos destacados</h2></div>
+
+        <button class="text-btn" id="allProductsBtn">Ver todo →</button>
+
+      </div>
+
+      <div class="category-row">
+
+        <button class="category active" data-category="Todos">Todos</button>
+
+        <button class="category" data-category="Laptops">Laptops</button>
+
+        <button class="category" data-category="Accesorios">Accesorios</button>
+
+        <button class="category" data-category="Periféricos">Periféricos</button>
+
+        <button class="category" data-category="Componentes">Componentes</button>
+
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+    </section>
+
+
+
+<!-- =========================================================
+
+     MARCAS (SISTEMA PLANETARIO)
+
+========================================================= -->
+
+<section class="brands-section" id="marcas">
+
+  <h2 class="brands-title">Marcas que encuentras en H&Q</h2>
+
+  <p class="brands-sub">
+
+    Arrastra o usa las flechas para girar. Toca una marca para ver sus productos.
+
+  </p>
+
+
+
+  <div class="brands-stage" id="brandsStage">
+
+    <div class="brands-path"></div> <!-- Línea punteada de la órbita -->
+
+    <div class="brands-planet"><span>H&amp;Q</span></div>
+
+    <div class="brands-orbit" id="brandsOrbit"></div>
+
+  </div>
+
+
+
+  <div class="brands-controls">
+
+    <button class="brands-arrow" id="brandPrev" aria-label="Marca anterior">‹</button>
+
+    <div class="brands-current">
+
+      <strong id="brandName">—</strong>
+
+      <button class="brands-link" id="brandGo" type="button">Ver productos →</button>
+
+    </div>
+
+    <button class="brands-arrow" id="brandNext" aria-label="Marca siguiente">›</button>
+
+    <button class="brands-arrow" id="brandPause" aria-label="Pausar o reanudar">❚❚</button>
+
+  </div>
+
+</section>
+
+
+
+<!-- SECCIÓN: ¿PARA QUÉ LO NECESITAS? (BENTO GRID) -->
+
+<section class="section purpose-section">
+
+  <div class="section-heading">
+
+    <div>
+
+      <h2 style="font-family: 'Orbitron', sans-serif; font-size: 32px; color: var(--text);">¿Para qué lo necesitas?</h2>
+
+      <p style="color: var(--muted); font-size: 14px; margin-top: 5px;">Elige por uso. Si dudas, te asesoramos por WhatsApp.</p>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="purpose-grid">
+
+    <!-- Mouse Gamer (Alto - 2 Filas) -->
+
+    <a href="categoria.html?cat=Mouses" class="purpose-card card-mouse">
+
+      <img src="assets/mousegamer.webp" alt="Mouse gamer">
+
+      <div class="purpose-info">
+
+        <h3>Mouse gamer</h3>
+
+        <p>Precisión para jugar</p>
+
+      </div>
+
+    </a>
+
+
+
+    <!-- Teclados (Ancho - 2 Columnas) -->
+
+    <a href="categoria.html?cat=Teclados" class="purpose-card card-teclado">
+
+      <img src="assets/teclado.webp" alt="Teclados">
+
+      <div class="purpose-info">
+
+        <h3>Teclados</h3>
+
+        <p>Mecánicos, compactos y de oficina</p>
+
+      </div>
+
+    </a>
+
+
+
+    <!-- Audífonos -->
+
+    <a href="categoria.html?cat=Audifonos" class="purpose-card card-audifono">
+
+      <img src="assets/audifono.jfif" alt="Audífonos">
+
+      <div class="purpose-info">
+
+        <h3>Audífonos</h3>
+
+        <p>Para jugar y para trabajar</p>
+
+      </div>
+
+    </a>
+
+
+
+    <!-- Micrófonos -->
+
+    <a href="categoria.html?cat=Microfonos" class="purpose-card card-microfono">
+
+      <img src="assets/microfono.jfif" alt="Micrófonos">
+
+      <div class="purpose-info">
+
+        <h3>Micrófonos</h3>
+
+        <p>Para streaming y clases</p>
+
+      </div>
+
+    </a>
+
+
+
+    <!-- Parlantes -->
+
+    <a href="categoria.html?cat=Parlantes" class="purpose-card card-parlante">
+
+      <img src="assets/parlante.jfif" alt="Parlantes">
+
+      <div class="purpose-info">
+
+        <h3>Parlantes</h3>
+
+        <p>Sonido para tu escritorio</p>
+
+      </div>
+
+    </a>
+
+
+
+    <!-- Mandos -->
+
+    <a href="categoria.html?cat=Mandos" class="purpose-card card-mando">
+
+      <img src="assets/mando.jfif" alt="Mandos">
+
+      <div class="purpose-info">
+
+        <h3>Mandos</h3>
+
+        <p>Juega en PC y consola</p>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
+
+
+    <section class="service-section" id="servicios">
+
+
+
+  <div class="section-heading">
+
+
+
+    <div>
+
+      <span class="eyebrow">SOPORTE</span>
+
+
+
+      <h2>
+
+        Servicios tecnológicos
+
+      </h2>
+
+
+
+      <p>
+
+        Soluciones profesionales para mantener,
+
+        reparar y optimizar tus equipos.
+
+      </p>
+
+    </div>
+
+
+
+  </div>
+
+
+
+
+
+  <!-- SERVICIOS DESDE SUPABASE -->
+
+
+
+  <div
+
+    class="service-grid"
+
+    id="servicesGrid"
+
+  >
+
+
+
+    <div class="services-loading">
+
+
+
+      <div class="service-icon">
+
+        🔧
+
+      </div>
+
+
+
+      <h3>
+
+        Cargando servicios...
+
+      </h3>
+
+
+
+      <p>
+
+        Estamos consultando nuestros servicios disponibles.
+
+      </p>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+</section>
+
+
+
+    <section class="about section" id="nosotros">
+
+      <div class="about-visual"><div class="about-logo">H<span>&</span>Q</div><div>TECNOLOGÍA QUE IMPULSA TUS IDEAS</div></div>
+
+      <div class="about-text"><span class="eyebrow">H&Q SOLUCIONES</span><h2>Más que tecnología, una solución.</h2><p>Trabajamos para ofrecer productos tecnológicos y soporte técnico con una experiencia sencilla, moderna y cercana.</p><div class="stats"><div><strong>01</strong><span>Atención personalizada</span></div><div><strong>02</strong><span>Soporte técnico</span></div><div><strong>03</strong><span>Compra práctica</span></div></div></div>
+
+    </section>
+
+
+
+    <section class="contact section" id="contacto">
+
+      <div><span class="eyebrow">CONTACTO</span><h2>¿Necesitas una solución?</h2><p>Cuéntanos qué necesitas y nos pondremos en contacto contigo.</p></div>
+
+      <form id="contactForm" class="contact-form">
+
+        <input type="text" id="name" placeholder="Nombre completo" required>
+
+        <input type="email" id="email" placeholder="Correo electrónico" required>
+
+        <textarea id="message" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+
+        <button class="btn primary" type="submit">Enviar consulta →</button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+
+  <footer class="footer">
+
+    <div class="brand footer-brand"><div class="brand-mark">H<span>&</span>Q</div><div><strong>H&Q</strong><small>SOLUCIONES</small></div></div>
+
+    <p>© 2026 H&Q Soluciones. Tecnología, soporte e innovación.</p>
+
+    <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="WhatsApp">◉</a></div>
+
+  </footer>
+
+
+
+  <aside class="cart-panel" id="cartPanel">
+
+    <div class="cart-head"><h2>Tu carrito</h2><button id="closeCart">×</button></div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-empty" id="cartEmpty">Tu carrito está vacío.</div>
+
+    <div class="cart-footer">
+
+      <div><span>Total</span><strong id="cartTotal">S/ 0.00</strong></div>
+
+      <button class="btn primary" id="checkoutBtn">Continuar pedido</button>
+
+    </div>
+
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+
+
+  <div class="search-modal" id="searchModal">
+
+    <div class="search-box"><button id="closeSearch">×</button><input id="searchInput" type="search" placeholder="Buscar productos..."></div>
+
+  </div>
+
+
+
+  <!-- CHECKOUT -->
+
+<div class="checkout-modal" id="checkoutModal">
+
+  <div class="checkout-box">
+
+
+
+    <div class="checkout-header">
+
+      <div>
+
+        <span class="eyebrow">H&Q SOLUCIONES</span>
+
+        <h2>Finalizar pedido</h2>
+
+      </div>
+
+
+
+      <button id="closeCheckout" class="checkout-close">×</button>
+
+    </div>
+
+
+
+    <div class="checkout-content">
+
+
+
+      <!-- RESUMEN -->
+
+      <div class="checkout-summary">
+
+        <h3>Resumen de tu pedido</h3>
+
+
+
+        <div id="checkoutItems"></div>
+
+
+
+        <div class="checkout-total">
+
+          <span>Total</span>
+
+          <strong id="checkoutTotal">S/ 0.00</strong>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- DATOS DEL CLIENTE -->
+
+      <div class="checkout-form-section">
+
+
+
+        <h3>Datos del cliente</h3>
+
+
+
+        <form id="checkoutForm">
+
+
+
+          <div class="form-row">
+
+            <div class="checkout-field">
+
+              <label for="customerName">Nombre completo</label>
+
+              <input
+
+                type="text"
+
+                id="customerName"
+
+                placeholder="Ingresa tu nombre"
+
+                required
+
+              >
+
+            </div>
+
+
+
+            <div class="checkout-field">
+
+              <label for="customerPhone">Teléfono / WhatsApp</label>
+
+              <input
+
+                type="tel"
+
+                id="customerPhone"
+
+                placeholder="Ej. 916395044"
+
+                required
+
+              >
+
+            </div>
+
+          </div>
+
+
+
+          <div class="checkout-field">
+
+            <label for="customerEmail">Correo electrónico</label>
+
+            <input
+
+              type="email"
+
+              id="customerEmail"
+
+              placeholder="correo@ejemplo.com"
+
+            >
+
+          </div>
+
+
+
+          <h3 class="payment-title">Método de pago</h3>
+
+
+
+          <div class="payment-options">
+
+
+
+            <label class="payment-option">
+
+              <input
+
+                type="radio"
+
+                name="paymentMethod"
+
+                value="Yape"
+
+                required
+
+              >
+
+              <span class="payment-icon">📱</span>
+
+              <span>
+
+                <strong>Yape</strong>
+
+                <small>Pago mediante Yape</small>
+
+              </span>
+
+            </label>
+
+
+
+            <label class="payment-option">
+
+              <input
+
+                type="radio"
+
+                name="paymentMethod"
+
+                value="Plin"
+
+              >
+
+              <span class="payment-icon">💳</span>
+
+              <span>
+
+                <strong>Plin</strong>
+
+                <small>Pago mediante Plin</small>
+
+              </span>
+
+            </label>
+
+
+
+            <label class="payment-option">
+
+              <input
+
+                type="radio"
+
+                name="paymentMethod"
+
+                value="Transferencia bancaria"
+
+              >
+
+              <span class="payment-icon">🏦</span>
+
+              <span>
+
+                <strong>Transferencia bancaria</strong>
+
+                <small>Transferencia a cuenta bancaria</small>
+
+              </span>
+
+            </label>
+
+
+
+          </div>
+
+
+
+          <div class="checkout-actions">
+
+            <button
+
+              type="button"
+
+              id="cancelCheckout"
+
+              class="btn secondary"
+
+            >
+
+              Cancelar
+
+            </button>
+
+
+
+            <button
+
+              type="submit"
+
+              class="btn primary"
+
+            >
+
+              Confirmar pedido →
+
+            </button>
+
+          </div>
+
+
+
+        </form>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</div>
+
+<!-- =========================================================
+
+     MODAL RESERVA DE SERVICIO
+
+========================================================= -->
+
+
+
+<div class="service-modal" id="serviceModal">
+
+
+
+  <div class="service-modal-box">
+
+
+
+    <div class="service-modal-header">
+
+      <div>
+
+        <span class="eyebrow">H&Q SOLUCIONES</span>
+
+        <h2>Reservar servicio</h2>
+
+        <p>Completa tus datos para solicitar atención técnica.</p>
+
+      </div>
+
+
+
+      <button
+
+        type="button"
+
+        id="closeServiceModal"
+
+        class="service-modal-close">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+
+    <form id="serviceForm">
+
+
+
+      <div class="service-selected">
+
+        <span>Servicio seleccionado</span>
+
+        <strong id="selectedServiceName">
+
+          Servicio técnico
+
+        </strong>
+
+      </div>
+
+
+
+      <div class="service-form-row">
+
+
+
+        <div class="service-field">
+
+          <label for="serviceCustomerName">
+
+            Nombre completo
+
+          </label>
+
+
+
+          <input
+
+            type="text"
+
+            id="serviceCustomerName"
+
+            placeholder="Ingresa tu nombre"
+
+            required>
+
+        </div>
+
+
+
+        <div class="service-field">
+
+          <label for="serviceCustomerPhone">
+
+            Teléfono / WhatsApp
+
+          </label>
+
+
+
+          <input
+
+            type="tel"
+
+            id="serviceCustomerPhone"
+
+            placeholder="Ej. 916395044"
+
+            required>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <div class="service-field">
+
+
+
+        <label for="serviceEquipment">
+
+          Equipo
+
+        </label>
+
+
+
+        <input
+
+          type="text"
+
+          id="serviceEquipment"
+
+          placeholder="Ej. Laptop, PC, celular..."
+
+          required>
+
+
+
+      </div>
+
+
+
+      <div class="service-field">
+
+
+
+        <label for="serviceDescription">
+
+          Descripción del problema
+
+        </label>
+
+
+
+        <textarea
+
+          id="serviceDescription"
+
+          rows="4"
+
+          placeholder="Describe brevemente el problema o lo que necesitas..."></textarea>
+
+
+
+      </div>
+
+
+
+      <div class="service-form-row">
+
+
+
+        <div class="service-field">
+
+
+
+          <label for="serviceDate">
+
+            Fecha preferida
+
+          </label>
+
+
+
+          <input
+
+            type="date"
+
+            id="serviceDate">
+
+
+
+        </div>
+
+
+
+        <div class="service-field">
+
+
+
+          <label for="serviceTime">
+
+            Hora preferida
+
+          </label>
+
+
+
+          <input
+
+            type="time"
+
+            id="serviceTime">
+
+
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <div class="service-form-actions">
+
+
+
+        <button
+
+          type="button"
+
+          id="cancelService"
+
+          class="btn secondary">
+
+          Cancelar
+
+        </button>
+
+
+
+        <button
+
+          type="submit"
+
+          class="btn primary">
+
+          Solicitar servicio →
+
+        </button>
+
+
+
+      </div>
+
+
+
+    </form>
+
+
+
+  </div>
+
+
+
+</div>
+
+  <script type="module" src="js/app.js"></script>
+
+  <script type="module" src="js/ofertasDestacadas.js"></script>
+  <script type="module" src="js/cart.js"></script>
+  <script type="module" src="js/carrusel.js"></script>
+</body>
+
+</html> 

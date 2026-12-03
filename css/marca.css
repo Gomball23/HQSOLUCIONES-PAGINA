@@ -1,0 +1,147 @@
+/* =========================================================
+   ESTILOS EXCLUSIVOS PARA MARCA.HTML (CORREGIDO)
+========================================================= */
+
+.brand-header-section {
+  padding: 140px 7% 40px;
+}
+
+.brand-title-main {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(32px, 5vw, 50px);
+  margin-top: 5px;
+  color: var(--text);
+}
+
+/* Grilla de productos adaptativa para marcas */
+.brand-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 7% 80px;
+}
+
+/* Tarjeta individual limpia y ordenada */
+.brand-product-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 18px;
+  overflow: hidden; /* Corta cualquier elemento que intente salir del cuadro */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+
+.brand-product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 162, 255, 0.4);
+  box-shadow: 0 15px 35px rgba(0, 162, 255, 0.1);
+}
+
+/* Contenedor estricto para la imagen */
+.brand-product-img {
+  position: relative;
+  height: 200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #e2effe, #f0f4f9);
+  padding: 15px;
+  box-sizing: border-box;
+  overflow: hidden; /* Impide que la imagen sobresalga */
+}
+
+.brand-product-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Caja de información (evita que el texto se encime) */
+.brand-product-info {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  background: var(--surface, #ffffff);
+  z-index: 2;
+}
+
+.brand-product-info small {
+  color: var(--accent, #00a2ff);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.brand-product-info h3 {
+  font-size: 15px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--text, #0f172a);
+  font-weight: 600;
+}
+
+.brand-product-info .price {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text, #0f172a);
+  margin-top: auto; /* Empuja el precio y botón hacia abajo de forma alineada */
+  margin-bottom: 8px;
+}
+
+.brand-product-info button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent, #00a2ff);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.brand-product-info button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Responsivo para celulares y tablets */
+@media (max-width: 1000px) {
+  .brand-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 5% 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-product-grid {
+    grid-template-columns: 1fr;
+    padding: 0 4% 50px;
+  }
+}
+
+/* Quita fondos oscuros y bordes del contenedor del logo */
+.site-header .logo,
+header .logo {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+}
+
+.site-header .logo img,
+header .logo img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
